@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rastreie sua economia ao parar de beber em 2026">
+  <meta name="theme-color" content="#10B981">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Economia 2026">
+  
+  <title>Economia 2026 - Rastreador de Economia</title>
+  
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app" class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>Economia 2026</h1>
+      <p class="subtitle">Acompanhe suas economias ao parar de beber</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Summary Card -->
+      <div class="summary-card">
+        <div class="total-section">
+          <p class="label">Economia Total em 2026</p>
+          <h2 class="total-value" id="totalValue">R$ 0,00</h2>
+        </div>
+
+        <div class="stats-section">
+          <div class="stat">
+            <p class="stat-label">Dias registrados</p>
+            <p class="stat-value" id="daysRecorded">0</p>
+          </div>
+          <div class="divider"></div>
+          <div class="stat">
+            <p class="stat-label">Média por dia</p>
+            <p class="stat-value" id="averagePerDay">R$ 0,00</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Month Navigation -->
+      <div class="month-navigation">
+        <button class="nav-button" id="prevMonth">←</button>
+        <h2 class="current-month" id="currentMonth">Janeiro 2026</h2>
+        <button class="nav-button" id="nextMonth">→</button>
+      </div>
+
+      <!-- Calendar -->
+      <div class="calendar-wrapper">
+        <div class="calendar-container">
+          <div class="weekdays">
+            <div class="weekday">Dom</div>
+            <div class="weekday">Seg</div>
+            <div class="weekday">Ter</div>
+            <div class="weekday">Qua</div>
+            <div class="weekday">Qui</div>
+            <div class="weekday">Sex</div>
+            <div class="weekday">Sab</div>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+      </div>
+
+      <!-- Clear Button -->
+      <button class="btn-clear-all" id="clearAllBtn">Limpar todos os dados</button>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal" style="display: none;" onclick="closeModal(event)">
+      <div class="modal-content" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <h2>Registrar economia</h2>
+          <p class="date-display" id="modalDate"></p>
+        </div>
+
+        <div class="modal-body">
+          <label for="valueInput" class="input-label">Valor economizado (R$)</label>
+          <input
+            id="valueInput"
+            type="number"
+            step="0.01"
+            min="0"
+            placeholder="0,00"
+            class="value-input"
+            autofocus
+          />
+          <p class="current-value" id="currentValueDisplay" style="display: none;"></p>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-primary" id="saveBtn">Salvar</button>
+          <button class="btn btn-danger" id="deleteBtn" style="display: none;">Deletar</button>
+          <button class="btn btn-secondary" id="cancelBtn">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').then(reg => {
+        console.log('Service Worker registrado com sucesso', reg);
+      }).catch(err => {
+        console.log('Erro ao registrar Service Worker:', err);
+      });
+    }
+  </script>
+</body>
+</html>

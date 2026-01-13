@@ -1,0 +1,14 @@
+{
+  "name": "economia-2026-pwa",
+  "version": "1.0.0",
+  "description": "PWA para rastrear economia de bebidas em 2026",
+  "scripts": {
+    "dev": "http-server -p 4200 -c-1",
+    "build": "echo 'Build complete'",
+    "start": "http-server -p 4200 -c-1"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
